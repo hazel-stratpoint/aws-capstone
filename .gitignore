@@ -8,3 +8,5 @@ venv/
 env/
 *.pyc
 .ipynb_checkpoints/
+
+ecommerce-data/
