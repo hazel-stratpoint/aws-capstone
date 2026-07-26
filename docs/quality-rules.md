@@ -18,6 +18,7 @@ Records are evaluated against strict rules. If a record fails one or more checks
 
 | Evaluated Field      | Rule Description                                               | Failure Code           |
 | :------------------- | :------------------------------------------------------------- | :--------------------- |
+| `_corrupt_record`    | landing CSV row could not be parsed cleanly                    | `invalid_raw_record`   |
 | `event_time_ts`      | must be a successfully parsed non-null timestamp               | `invalid_event_time`   |
 | `event_type_clean`   | must not be null or an empty string                            | `missing_event_type`   |
 | `event_type_clean`   | must be one of the explicitly allowed business actions         | `invalid_event_type`   |
@@ -32,6 +33,7 @@ Records are evaluated against strict rules. If a record fails one or more checks
 
 Quarantine Routing
 - No Dropped Data: bad rows are never silently dropped or filtered out. This is to ensure 100% of the landing data is accounted for
+- Bronze ingest is permissive: landing CSV parsing preserves malformed rows in `_corrupt_record` instead of failing the job
 - Decoupled Storage: records containing a `quarantine_reason` are routed to the Quarantine S3 parth as partitioned parquet files
 - Traceability: the quarantine table retains the exact silver schema + the failure codes
 - Write Semantics: Bronze, Silver, and Quarantine outputs are rewritten on each job run; Gold metrics overwrite the affected Iceberg partitions on rerun; audit logs are rewritten as a single parquet file

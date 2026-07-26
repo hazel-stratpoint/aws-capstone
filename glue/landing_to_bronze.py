@@ -24,6 +24,7 @@ SOURCE_SCHEMA = T.StructType(
         T.StructField("price", T.DoubleType(), True),
         T.StructField("user_id", T.LongType(), True),
         T.StructField("user_session", T.StringType(), True),
+        T.StructField("_corrupt_record", T.StringType(), True),
     ]
 )
 
@@ -46,7 +47,8 @@ def main() -> None:
         .option("escape", '"')
         .option("ignoreLeadingWhiteSpace", True)
         .option("ignoreTrailingWhiteSpace", True)
-        .option("mode", "FAILFAST")
+        .option("mode", "PERMISSIVE")
+        .option("columnNameOfCorruptRecord", "_corrupt_record")
         .csv(LANDING_PATH)
     )
 

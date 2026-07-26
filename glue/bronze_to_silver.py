@@ -29,6 +29,9 @@ def add_quality_columns(df):
             F.concat_ws(
                 "; ",
                 F.array(
+                    # Preserve structurally malformed rows from landing ingestion
+                    F.when(F.col("_corrupt_record").isNotNull(), F.lit("invalid_raw_record")),
+
                     # Cannot establish a timeline without an event time
                     F.when(F.col("event_time_ts").isNull(), F.lit("invalid_event_time")),
                     

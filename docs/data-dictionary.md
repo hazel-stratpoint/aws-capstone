@@ -17,6 +17,7 @@ This document defines the schema, data types, and field descriptions for each la
 | `price`        | DOUBLE    | transactional price of the product at the time of the event                          |
 | `user_id`      | BIGINT    | unique identifier for the shopper/user                                               |
 | `user_session` | STRING    | unique UUID representing the user's browsing session                                 |
+| `_corrupt_record` | STRING | raw CSV payload captured when a landing row cannot be parsed cleanly                |
 | `batch_id`     | STRING    | audit field represnting the specific pipeline run identifier                         |
 | `ingest_ts`    | TIMESTAMP | audit field capturing the exact time the record was written to the Bronze layer      |
 | `year`         | STRING    | _Partition Column:_ extracted automatically from the S3 file path / landing metadata |
@@ -50,6 +51,7 @@ This document defines the schema, data types, and field descriptions for each la
 
 | Column Name         | Data Type | Description                                                                                                |
 | :------------------ | :-------- | :--------------------------------------------------------------------------------------------------------- |
+| `_corrupt_record`   | STRING    | captured landing payload when a CSV row could not be parsed                                               |
 | [All Bronze Fields] | [Various] | retains the original fields from the Bronze Layer                                                          |
 | [All Silver Fields] | [Various] | includes the partially cleansed fields up to the point of failure                                          |
 | `quarantine_reason` | STRING    | a semicolon-separated list of quality checks the record failed (e.g., `invalid_event_time; missing_price`) |
