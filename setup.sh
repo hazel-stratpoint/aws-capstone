@@ -7,7 +7,7 @@ export ECOMM="$LANDING/ecommerce_data"
 
 # find any file in the landing zone
 s3find() {
-    aws s3 ls $LANDING/ --recursive | grep $1
+    aws s3 ls $BUCKET/ --recursive | grep $1
 }
 
 echo "AWS S3 shortcuts loaded successfully."
